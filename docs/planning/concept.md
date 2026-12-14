@@ -35,6 +35,23 @@ In the owner's words:
 
 | ID | User story | Use case |
 | --- | --- | --- |
+| US01 | As a publisher, I publish private content to a chosen set of contributors, so that only they can view and interact with it. | UC01 |
+| US02 | As a publisher, I publish public content with a purchasable access entitlement, so that anyone can buy access and I get paid. | UC02 |
+| US03 | As a downloader, I filter node content against my preferences in my UI/UX view, so that I see only what I care about. | UC03, UC04 |
+| US04 | As a downloader, I download and seed content without an entitlement, so that I help distribute it without being able to read it. | UC03 |
+| US05 | As a downloader, I buy an access entitlement and download content, so that I can consume it. | UC04 |
+| US06 | As a node operator, I choose sources to follow by specific identity or abstract type, so that I collect only the gossip and blocks I want. | UC05, UC06 |
+| US07 | As a node operator, I verify other nodes' new blocks and link them from my own blocks, so that the mesh builds a web of verified history. | UC05 |
+| US08 | As a node operator, I verify gossip, transactions and registry events and sign them, so that others can see I attested to them. | UC06 |
+| US09 | As a node operator, I emit new blocks into the mesh, so that others can collect them. | UC06 |
+| US10 | As a transactor, I buy and sell tokens, NFTs and entitlements, so that I can trade assets on TorrentChain. | UC07 |
+| US11 | As a transactor, I hold NFTs that certify ownership of physical or digital assets, so that ownership is provable. | UC07 |
+| US12 | As a transactor, I translate between tokens and currencies through the forex exchange, so that I can pay or be paid in any token. | UC07 |
+| US13 | As a transactor, I run trading strategies through my trading UI/UX, so that I can trade automatically. | UC07 |
+| US14 | As a transactor, I encrypt private ledger entries such as bank transactions or corporate records, so that only entitled parties can read them. | UC07 |
+| US15 | As an observer, I scroll content in a feed like standard social media, so that TorrentChain feels like the sites I already use. | UC08 |
+| US16 | As an observer, I react, comment, reply to comments, repost comments and link to others' content, so that I can take part in the conversation. | UC08 |
+| US17 | As an observer, I publish my own content, public or private to a chosen group, if and when I choose, so that any observer can be a publisher. | UC08, UC01, UC02 |
 
 ## Outcomes Sought
 
@@ -54,6 +71,7 @@ In the owner's words:
 | ID | Topic | Disposition | Owner's statement |
 | --- | --- | --- | --- |
 | P01 | ChainTorrent's MVP Scope and MVP Application Requirements | Out of this project's sources | "I ... left out MVP Scope and MVP App Reqs because those describe the twin project, ChainTorrent, which is the content protocol, whereas this project describes TorrentChain, which is the PQ chain (mesh, actually) that ChainTorrent uses." |
+| P02 | Observer and publisher | No distinction | "I don't really mean to distinguish between publisher and observer where an observer's publications are distinguished from a publishers, just to say that any observer can be a publisher if and when they choose. So there's no difference between an observer and a publisher, and there's no "full" or "not full" publisher." |
 
 ## Research Areas
 
