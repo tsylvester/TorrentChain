@@ -84,7 +84,7 @@ The orchestrator runs as a root session, which carries no role. Every run it dis
 
 When hand-feeding, carry the role the same way so the guards still apply: in Claude Code, start the session with `claude --agent <role>`; in Cursor, set `AGENT_ROLE` in the session's environment. A session started with no role is a root session, and the scope guard makes no decision for it.
 
-Only the `orchestrate` role runs tests and makes planning and node commits, and no agent makes a document commit. When hand-feeding, the owner runs the tests, supplies their output to the role that needs it, and makes every commit ([environment](agents/process/environment.md), [workplan-structure](agents/standards/structure/workplan-structure/commits.md)).
+Only the `orchestrate` role runs tests and makes planning and node commits, and no agent makes a document commit. In a cloud session, the root session also commits its working changes to its own session branch so nothing is lost when the container is reclaimed ([environment](agents/process/environment.md#session-branch-commits-in-a-cloud-session)); those are not document commits. When hand-feeding, the owner runs the tests, supplies their output to the role that needs it, and makes every commit ([environment](agents/process/environment.md), [workplan-structure](agents/standards/structure/workplan-structure/commits.md)).
 
 ## Find your drop-in point
 

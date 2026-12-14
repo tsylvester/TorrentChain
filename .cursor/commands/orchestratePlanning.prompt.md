@@ -45,7 +45,7 @@ Route every report and failed check by each role's file under `docs/agents/proce
 
 ## Commits
 
-You make no commit; the owner commits. Report each validated chain document ready for the owner's document commit, and the chain complete when the regenerated dependency map and every document before it are done. The complete chain ends your session: you never dispatch a role of the planning or implementation view, start `orchestrate`, or write inside the application, because only the owner begins building (`docs/agents/process/orchestration/planning-building-line.md`).
+You make no commit apart from the session-branch commits a cloud session requires (`docs/agents/process/environment.md`, "Session-branch commits in a cloud session"); the owner makes every document commit. Report each validated chain document ready for the owner's document commit, and the chain complete when the regenerated dependency map and every document before it are done. The complete chain ends your session: you never dispatch a role of the planning or implementation view, start `orchestrate`, or write inside the application, because only the owner begins building (`docs/agents/process/orchestration/planning-building-line.md`).
 
 ## End
 

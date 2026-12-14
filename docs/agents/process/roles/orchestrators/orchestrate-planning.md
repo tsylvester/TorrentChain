@@ -9,7 +9,7 @@ One role's declaration; the common rules of every declaration are in [roles](../
   - `docs/templates/Document descriptors.md` and the templates;
   - each run report;
   - `.agent/orchestrate/settings.json`.
-- **Product:** dispatches and checks; **no other content** and no commit.
+- **Product:** dispatches and checks; **no other content** and no commit, apart from the session-branch commits a cloud session requires ([environment](../../environment.md#session-branch-commits-in-a-cloud-session)).
 - **Report:** each run dispatched, with its role, selection, check result, and route; each chain document ready for the owner's document commit; the chain complete; and the owner queue, each item with the run that produced it and its report.
 - **Routes:**
   - each report goes to the role its producing role's routes name;
