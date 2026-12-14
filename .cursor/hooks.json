@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      { "command": "node .cursor/terminal-guard/guard.mts" }
+    ],
+    "beforeReadFile": [
+      { "command": "node .cursor/scope-guard/guard.mts" }
+    ],
+    "preToolUse": [
+      { "command": "node .cursor/scope-guard/guard.mts", "matcher": "Write|Delete|Grep" }
+    ]
+  }
+}

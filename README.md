@@ -1,0 +1,109 @@
+# Agent Starter Repo
+
+An empty project preloaded with a complete, harness-agnostic operating system for coding agents working in **Rust and TypeScript**: one source-of-truth instruction set, a planning flow that turns a concept into milestones, an orchestrated build flow that turns milestones into tested, committed code, role prompts and subagents for every step, and hooks that hold each agent to its role's files and to read-only terminal commands.
+
+Fork it, point a capable agent at it, and answer its questions. The same rules apply whether the agent runs in Claude Code, Codex, GitHub Copilot, Cursor, Windsurf, or Devin.
+
+## What it's for
+
+Coding agents are strong at instantiating a well-specified shape and weak at inventing structure on the fly. This repo leans into that split:
+
+- **The owner decides.** An interview records only what you state: the concept, each feature, and every open question. Anything with an outcome but no known method becomes a research area, worked to a conclusion before the document it gates is written.
+- **Planning roles resolve.** A chain of planning documents carries the concept to milestones and a dependency map. Planning roles then structure each milestone inside the application itself, as plan-only packages and folders whose module documentation holds `Requirements:` tags and branch contracts. There is no separate markdown workplan.
+- **Implementation roles instantiate.** Each folder is built test-first, in a fixed dependency order, against that executable spec. When the spec doesn't settle something, the agent halts and reports instead of guessing.
+
+Every rule is written **once**, in `docs/agents/`. Planning and implementation roles cite the same standards topics, so the two views can't drift apart.
+
+## The flow
+
+```
+interview ─► research areas ─► planning document chain ─► milestones + dependency map
+                                  (orchestrate-planning)
+                                                                    │  you start building
+                                                                    ▼
+          refine ─► frame ─► plan ─► generate ─► validate ─► planning commit
+                                                                    │
+                                                                    ▼
+          implement ─► checks & tests ─► validate ─► node commit ─► next ready folder
+             ▲               │
+             └── lint-complaint · test-failure · revise · fix · correction
+                                  (orchestrate)
+```
+
+The full diagram is in [docs/development-flow.md](docs/development-flow.md). The owner's guide, [docs/development-flow-README.md](docs/development-flow-README.md), shows where to join the flow from any repo state and which prompt to hand an agent there.
+
+## Quickstart
+
+**Orchestrated (recommended).**
+
+1. Start a root session in a high-end agent and hand it `orchestratePlanning`. Answer its interview questions until it reports that planning is complete. Commit each chain document it reports as validated.
+2. Start a new root session and hand it `orchestrate`. It walks the milestones and the folder graph, dispatches every ready run in parallel (each unit in its own git worktree), runs the checks and tests, routes failures, and commits each unit once it's clean. Anything it can't settle waits for you in the owner queue.
+
+**Hand-fed.** Drive a single agent through the same roles yourself, one prompt and one selection per turn. You then do the orchestrator's work: decide what's ready, run the tests, route each report, and make each commit. See [Hand-feeding the planning flow](docs/development-flow-README.md#hand-feeding-the-planning-flow) and [Hand-feeding the build flow](docs/development-flow-README.md#hand-feeding-the-build-flow).
+
+Building never starts on its own. A complete planning chain is not an instruction to build.
+
+## What's in it
+
+```
+docs/agents/                       the instruction spine: the single source of truth
+  index.md                         topic index, views, and the implementation routing matrix
+  process/                         how an agent works any turn: precedence, scope, loop,
+                                   discovery-halt, modes, output, fidelity, environment,
+                                   terminal-policy, linting-proof, debugging, orchestration,
+                                   and one file per role under roles/
+  standards/                       how to plan and build: best-practices, planning documents,
+                                   research, workplan structure, TDD ordering, boundaries,
+                                   types, composition, DI, instrumentation, families,
+                                   guards, errors and returns, tests, mocks
+
+docs/templates/                    intake records, research files, and the chain-document
+                                   templates (proposal, review, refinement, planning)
+docs/development-flow.md           the flow diagram
+docs/development-flow-README.md    the owner's guide
+
+.cursor/commands/*.prompt.md       the role and per-file prompts, shared by every harness
+.github/skills/*/SKILL.md          the same prompts as Copilot skills
+.claude/agents/*.md                each dispatched role as a Claude Code subagent
+
+.agent/orchestrate/settings.json   loopBound, worktreeRoot, and the author list
+.agent/scope-guard/                per-role read/write path policy and its engine
+.agent/terminal-guard/             the terminal allowlist and its engine
+.claude/  .cursor/  .vscode/       per-harness guard adapters and hook registrations
+.codex/  .windsurf/  .devin/
+
+CLAUDE.md  AGENTS.md               harness entry files: each one only points the agent
+.github/copilot-instructions.md      at docs/agents/index.md
+.cursor/rules/rules.mdc
+.windsurf/rules/agent-instructions.md
+```
+
+## Supported harnesses
+
+| Harness | Entry file | Prompts | Guard enforcement |
+|---|---|---|---|
+| Claude Code | `CLAUDE.md` | `.claude/agents/` subagents; root prompts from `.cursor/commands/` | Hard: `PreToolUse` hooks in `.claude/settings.json` |
+| GitHub Copilot | `.github/copilot-instructions.md` | `.github/skills/` | Hard: runs the Claude Code hooks; auto-approve list in `.vscode/settings.json` |
+| Cursor | `.cursor/rules/rules.mdc` | `.cursor/commands/` | Hard: hooks in `.cursor/hooks.json`; role from `AGENT_ROLE` |
+| Codex | `AGENTS.md` | `.cursor/commands/` | Declarative: copy `.codex/config.sample.toml` into `~/.codex/` |
+| Windsurf / Devin | `.windsurf/rules/agent-instructions.md`, `AGENTS.md` | `.cursor/commands/` | Instruction only: no hard block |
+
+Each entry file is a short pointer to [docs/agents/index.md](docs/agents/index.md). Any other agent that can read a project file also works if you point it at the index.
+
+## Guards
+
+- **Scope guard.** Each dispatched role may read and write only the path prefixes [`.agent/scope-guard/policy.json`](.agent/scope-guard/policy.json) grants it. A root session, where the orchestrators and the interview run, carries no role. See [.agent/scope-guard/README.md](.agent/scope-guard/README.md) for how each harness passes the role to the hooks.
+- **Terminal guard.** Terminal commands are denied by default. Only the read-only static analysis listed in [`.agent/terminal-guard/allowlist.json`](.agent/terminal-guard/allowlist.json) is admitted, plus the extra `root` entries the orchestrator needs for tests, worktrees, and commits. See [terminal-policy](docs/agents/process/terminal-policy.md).
+- **Requirements.** The guards are TypeScript modules run directly by Node, so the `node` on your `PATH` must be 22.18 or later. Hooks run from the repo root.
+
+When hand-feeding, carry the role so the guards still apply: `claude --agent <role>` in Claude Code, or `AGENT_ROLE=<role>` in Cursor's session environment.
+
+## The discipline, in brief
+
+- **Read before you reason.** Every turn follows Read → Analyze → Explain → Propose → (Edit → Lint) → Halt. An agent reads the governing topics and files from disk before proposing anything.
+- **Test-first, in dependency order.** Within a folder: interface (preceded by its interface test in TypeScript), then builders, then tests, then guards/conformance checks and the implementation. Across folders, producers come before consumers. The RED proof is recorded before the code it covers.
+- **The spec lives in the code.** Requirements and branch contracts are versioned tags (`REQ-ID@vN`) in module documentation. Validation checks the built folder against them.
+- **Stay in scope.** A run touches only its role's product for its selection. Work that reaches another folder, a wrong owner, or a gap in the spec is a discovery: the agent reports it and halts.
+- **Only the orchestrator runs tests and commits.** Other roles lint once after their edits and reason from test output they're given. The owner makes document commits.
+
+Start at [docs/agents/index.md](docs/agents/index.md).
