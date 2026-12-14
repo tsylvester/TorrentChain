@@ -1,0 +1,57 @@
+Text extracted by the Q-pq-consensus-engine run on 2026-12-14 from https://pkg.go.dev/crypto/tls and https://pkg.go.dev/crypto/mldsa (HTML tags removed; only lines near the matched terms kept). Both pages carried the version string 'Version: go1.27.5'.
+
+=== source: https://pkg.go.dev/crypto/tls
+//
+// From Go 1.24, the default includes the [X25519MLKEM768] hybrid
+// post-quantum key exchange. To disable it, set CurvePreferences explicitly
+// or use the GODEBUG=tlsmlkem=0 environment variable.
+//
+// From Go 1.26, the default includes the [SecP256r1MLKEM768] and
+// [SecP384r1MLKEM1024] hybrid post-quantum key exchanges, too. To disable
+// them, set CurvePreferences explicitly or use either the
+// In the initial TLS 1.3 ClientHello, clients using the default
+// CurvePreferences send a [CurveP384] key share alongside [X25519MLKEM768],
+// or on its own if post-quantum key exchanges are disabled.
+// Set GODEBUG=tlsdemote256ecc=0 to restore the previous order and key shares.
+4.2.7. It was then also extended to other mechanisms, such as hybrid
+post-quantum KEMs.
+const (
+X25519             CurveID = 29
+X25519MLKEM768     CurveID = 4588
+SecP256r1MLKEM768  CurveID = 4587
+SecP384r1MLKEM1024 CurveID = 4589
+MLKEM1024          CurveID = 514
+MLDSA44 SignatureScheme = 0x0904
+MLDSA65 SignatureScheme = 0x0905
+MLDSA87 SignatureScheme = 0x0906
+// Legacy signature and hash algorithms for TLS 1.2.
+=== source: https://pkg.go.dev/crypto/mldsa
+MLDSA44()
+MLDSA65()
+MLDSA87()
+(params) PublicKeySize()
+Overview ¶
+Package mldsa implements the post-quantum ML-DSA signature scheme specified
+in FIPS 204.
+func MLDSA44() Parameters
+func MLDSA65() Parameters
+func MLDSA87() Parameters
+func (params Parameters) PublicKeySize() int
+MLDSA44PublicKeySize = 1312
+MLDSA65PublicKeySize = 1952
+MLDSA87PublicKeySize = 2592
+MLDSA44SignatureSize = 2420
+MLDSA65SignatureSize = 3309
+MLDSA87SignatureSize = 4627
+)
+Most applications should use MLDSA44.
+Multiple invocations of MLDSA44, MLDSA65, or MLDSA87 will return the
+same respective value, which can be used for equality checks and switch
+MLDSA44 returns the ML-DSA-44 parameter set defined in FIPS 204.
+func MLDSA65 ¶
+func MLDSA65() Parameters
+MLDSA65 returns the ML-DSA-65 parameter set defined in FIPS 204.
+func MLDSA87 ¶
+func MLDSA87() Parameters
+MLDSA87 returns the ML-DSA-87 parameter set defined in FIPS 204.
+func (Parameters) PublicKeySize ¶
