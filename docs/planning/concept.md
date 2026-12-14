@@ -99,6 +99,8 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 - **C02 (ledger and mesh).** The owner, on `blockchain.md`: "the document describes the scarcity & anchor ledger as a BFT and holds the mesh features for swarm, gossip, and local indexer."
 - **C03 (forex seam).** "Forex is a seam we need to maintain so that it can be built later with minimal disruption."
 
+- **C06 (Chain_PQ).** "TorrentChain is an embodiment of Chain_PQ in blockchain.md. Chain_PQ was written to derive the requirements for a PQ blockchain adapter for ChainTorrent. We are now taking that exercise and seeing if we can describe an implementation path for the idealized embodiment."
+- **C07 (node operators).** "Node operators are doing multiple things: Collecting gossip blocks to redistribute to its listeners in L2, collecting L1 transactions and registrations to include in L1 block candidates they emit, and collecting existing L1 blocks."
 - **C04 (language).** "We'll be using Rust."
 - **C05 (no further constraints).** Requirements and constraints: "None beyond specs."
 
@@ -110,6 +112,7 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 | P02 | Observer and publisher | No distinction | "I don't really mean to distinguish between publisher and observer where an observer's publications are distinguished from a publishers, just to say that any observer can be a publisher if and when they choose. So there's no difference between an observer and a publisher, and there's no "full" or "not full" publisher." |
 | P03 | Further preferences, concessions and non-goals | None | Asked whether anything else is ruled out: "Nothing else." |
 | P04 | Hidden-value private transfers | Preferred, not required | "Preferentially, yes. As an obligation or requirement, no. We can add this as a desired condition that can be left out if we are otherwise unable to reach the objective." |
+| P05 | Native token | Separate planning line | "Native token is a separate planning line." |
 
 ## Research Areas
 
@@ -121,6 +124,14 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 
 | Document | Question | Owner's answer |
 | --- | --- | --- |
+| `business_case` | OQ07: Is TorrentChain the `Chain_PQ` of `blockchain.md`? | "TorrentChain is an embodiment of Chain_PQ in blockchain.md." (see C06) |
+| `business_case` | OQ08: Where do node operators' blocks sit? | See C07. |
+| `business_case` | OQ10: Is the Era-2 native token in this planning line? | "Native token is a separate planning line." |
+| `business_case` | OQ05: Who are the Era-1 validator operators? | "Open question." |
+| `business_case` | OQ09: How is development and operation funded pre-token? | "Open question." |
+| `business_case` | OQ02: First launch segment and adoption scale? | "Intended to be the native chain candidate for ChainTorrent. Other uses unresolved." |
+| `business_case` | OQ01, OQ03, OQ04, OQ06: market size, demand evidence, competitors, legal duties | "Research areas." Gated documents: *pending owner answer.* |
+| `blockchain.md` | Is Phase D (`BQ15`–`BQ19`) part of R01 and promoted into `blockchain.md`? | "It sounds like the spec file has fallen out of sync with the research outcomes." Promotion: *pending.* |
 
 # References
 
