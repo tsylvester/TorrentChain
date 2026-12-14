@@ -16,7 +16,7 @@ One role's declaration; the common rules of every declaration are in [roles](../
   - no concept record, or an owner-queue item that is a question or decision for the owner → [interview](../document/interview.md), in this session;
   - a research requirements file with no notebook → [research-frame](../document/research/research-frame.md), for that area;
   - a research queue question with no scratchpad → [research-question](../document/research/research-question.md), for that question;
-  - a research area [research-walk's](../document/research/research-walk.md) selection describes → [research-walk](../document/research/research-walk.md), for that area;
+  - a research area [research-walk's](../document/research/research-walk.md) selection describes, including one whose conclusion is stale ([area](../../../standards/planning/research/area.md#the-conclusion-stays-aligned)) → [research-walk](../document/research/research-walk.md), for that area;
   - a ready chain document → [author-document](../document/author-document.md), for that document (and, in multi-author mode, each author or pair its stage runs for);
   - an upstream change → [author-document](../document/author-document.md) in amend mode, for each later revisable chain document in chain order (excluding `business-case.md`, `business-case-critique.md`, and `business-case-revised.md` once frozen, which are preserved as-is after their validate-document run reports them clean), each after the one before it is done;
   - the chain complete → the report, and the session ends; only the owner starts [orchestrate](orchestrate.md) ([the line between planning and building](../../orchestration/planning-building-line.md));
