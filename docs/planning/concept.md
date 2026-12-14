@@ -16,7 +16,13 @@ The user groups are:
 - transactors buying and selling tokens, nfts, and content access entitlements;
 - observers who are consuming the block mesh node content through a UI/UX view and may or may not contribute in and of themselves.
 
-The problem: *pending interview.*
+The problem, in the owner's words:
+
+> Existing chains are not post-quantum secure, they do not natively support a HashCard link to off-chain content swarms, and they do not natively support backlinks to node object refs that enable social media functionality. Many of them restrict the types of tokens that can be transacted, forcing users to move to an off-chain exchange to use a different token or convert between currencies and tokens.
+>
+> Social platforms are, definitionally, platforms, where the content access is tied to an identity that is bound to a platform. The platform provider can censor content or restrict a user's access. The user cannot access the platform content without going through the platform. TorrentChain is a public protocol that enables users to build and accumulate nodes independent of any platform intermediary. Even if a user pays to access a platform, then pays for content on that platform, the content is not portable, it can be taken away from them at the platform's whim, and the platform can overlay or impose ads and other elements into the content that the user has no control over and gains no benefit from.
+>
+> In essence, TorrentChain exists to resolve existing security and universality shortcomings with blockchains, while enabling arbitrary disintermediated distributed decentralized content publication, distribution, ownership, and access.
 
 ## Use Cases
 
