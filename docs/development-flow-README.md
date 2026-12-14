@@ -104,7 +104,7 @@ Read the repo's state, find the row that matches it, and start from that row's p
 | A chain document not yet written whose earlier documents are done and whose gating research areas are concluded | `authorDocument` |
 | A written chain document not yet validated clean | `validateDocument` |
 | A `validate-document` finding against a planning document | `planningCorrection` |
-| A changed owner record, research conclusion, or done chain document, with later revisable chain documents not yet amended | `authorDocument` in amend mode, for each later revisable chain document in chain order (`business-case.md`, `business-case-critique.md`, and `business-case-revised.md` are preserved as-is) |
+| A changed owner record, research conclusion, or done chain document, with later revisable chain documents not yet amended | `authorDocument` in amend mode, for each later revisable chain document in chain order (`business-case.md`, `business-case-critique.md`, and `business-case-revised.md` are preserved as-is once validated clean) |
 | The chain complete, with no milestone refined | `refine` on the earliest milestone whose Entry milestones are done |
 | A milestone whose Scope names folder module paths, with packages not yet framed | `frame` |
 | Framed packages whose folders are not yet declared | `plan` on each package |
@@ -158,7 +158,7 @@ The chain order, each document's template and output, and the single-author vs. 
 - A chain document is ready when every earlier chain document it reads is done and every research area gating it is concluded. Invoke `authorDocument` on it (in multi-author mode, naming the author and, for a review-stage document, the proposal author it reviews, authoring each author's copy).
 - Invoke `validateDocument` on the written document. A clean report means the document is done: make its document commit.
 - A finding routes to `planningCorrection` for the named document; then validate it again. An open question or unresolved finding goes to the owner queue, to answer through `interview`.
-- Once written on disk, `business-case.md`, `business-case-critique.md`, and `business-case-revised.md` (where present) are preserved as-is and are never revised during later revision passes. After any upstream change, invoke `authorDocument` in amend mode on each later revisable chain document, in chain order, each validated before the one after it.
+- Once their validate-document run reports them clean, `business-case.md`, `business-case-critique.md`, and `business-case-revised.md` (where present) are preserved as-is and are never revised during later revision passes. After any upstream change, invoke `authorDocument` in amend mode on each later revisable chain document, in chain order, each validated before the one after it.
 - The chain is complete when the regenerated dependency map and every active chain document before it are done. Planning ends there. Building begins only when you start it.
 
 ## Hand-feeding the build flow

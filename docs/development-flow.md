@@ -69,7 +69,7 @@ flowchart TD
 
   subgraph DOC["Planning document chain"]
     TPL[("Templates<br/>proposal · review · refinement · planning")]:::doc
-    BC[("Business case<br/>preserved as-is once written")]:::doc
+    BC[("Business case<br/>preserved as-is once validated")]:::doc
     PS[("Feature spec · Success metrics · Technical approach<br/>per author only in multi-author mode")]:::doc
     RV[("Critique (preserved as-is) · Feasibility · Risk register · NFR<br/>per author only in multi-author mode")]:::doc
     CV[("Comparison vector<br/>(multi-author only)")]:::doc

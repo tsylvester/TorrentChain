@@ -18,8 +18,8 @@ Under a Gemini model, each function call you emit carries a thought signature, a
 Perform the [document walk](../../docs/agents/standards/planning/planning-documents/document-walk.md) directly — no script, command, stored state, marker, or checkbox performs it:
 
 - Read `docs/templates/Document descriptors.md`, `.agent/orchestrate/settings.json`, the owner records, every chain document in the active layout (`docs/planning/<output>` in single-author mode when `authors` has at most one entry, or per author and pair in multi-author mode when `authors` has two or more entries; never convert a single-author project to a multi-author layout), and each research area's requirements file, notebook, critical path, re-derivation, and conclusion.
-- Report each active chain document that is not done while every earlier chain document it reads is done and every research area gating it is concluded: ready for `author-document` (for each author or pair in multi-author mode). Once `business-case.md`, `business-case-critique.md`, and `business-case-revised.md` (where present) exist on disk, preserve them as-is as done without amendment or re-validation.
-- Hold each upstream change until every later revisable chain document (excluding `business-case.md`, `business-case-critique.md`, and `business-case-revised.md` once written) has been amended and validated in chain order.
+- Report each active chain document that is not done while every earlier chain document it reads is done and every research area gating it is concluded: ready for `author-document` (for each author or pair in multi-author mode). Until its validate-document run reports it clean, a business-case document is an ordinary chain document: route its findings to `planning-correction` like any other. Once that run reports it clean, it is frozen: preserve it as-is as done without amendment or re-validation.
+- Hold each upstream change until every later revisable chain document (excluding `business-case.md`, `business-case-critique.md`, and `business-case-revised.md` once frozen) has been amended and validated in chain order.
 
 ## Research areas
 
