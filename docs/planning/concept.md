@@ -72,7 +72,17 @@ Confirmed by the owner ("Yes that is accurate."):
 - **O07.** Purchased content access is portable: an entitlement works through any UI/UX view.
 - **O08.** UI/UX views of the mesh are effectively identical to standard social media sites.
 
-Method: the owner states "you are encouraged to review the blockchain and crypto notebooks, you'll find that the relevant technical questions are well researched." Per-outcome methods: *pending interview.*
+Method: the owner states "you are encouraged to review the blockchain and crypto notebooks, you'll find that the relevant technical questions are well researched." Per-outcome methods:
+
+| Outcome | Method | Owner's statement or pointer |
+| --- | --- | --- |
+| O01 | Known: `cryptography.md` and `blockchain.md` invariants | Not objected to when put as known. |
+| O02 | Known: `blockchain.md` "Canonical Append-Only `Hash-Card` State Schema" (`ContentRegistry`, `BS15`, `BS35`) | "HashCard: See line 167 in blockchain.md that describes Hash-Card State Schema. This may answer your question." |
+| O03 | Known: `BS11`, `BS15`, `CT-METAREF-V1`, `Merkle-CRDT` social gossip | Not objected to when put as known. |
+| O04 | Seam, built later | "Forex is a seam we need to maintain so that it can be built later with minimal disruption." |
+| O05 | Registry known; encrypted private transactions and blocks are a research area | "Encrypted private transactions and blocks should probably be a research area, but we should evaluate whether this is a blocker to the planning line, or a seam that we maintain for future implementation." |
+| O06, O07 | Known: bearer `Entitlement` and `Locks` (`T1`–`T4`) | Not objected to when put as known. |
+| O08 | UI layer, placing requirements on earlier layers | "Social experience is UI-level, but places requirements into earlier layers that must be understood and respected." |
 
 ## Requirements
 
@@ -81,7 +91,11 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 
 ## Constraints
 
-*Pending interview.*
+- **C01 (layers).** "We have to keep a clear distinction between chain, network, and UI. Social experience is UI-level, but places requirements into earlier layers that must be understood and respected."
+- **C02 (ledger and mesh).** The owner, on `blockchain.md`: "the document describes the scarcity & anchor ledger as a BFT and holds the mesh features for swarm, gossip, and local indexer."
+- **C03 (forex seam).** "Forex is a seam we need to maintain so that it can be built later with minimal disruption."
+
+Further constraints: *pending interview.*
 
 ## Preferences, Concessions and Non-Goals
 
@@ -94,6 +108,7 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 
 | Area | Outcome without a known method | Gated document |
 | --- | --- | --- |
+| `private-transactions` | O05: encrypted private transactions and blocks; first evaluate "whether this is a blocker to the planning line, or a seam that we maintain for future implementation" | *pending owner answer* |
 
 ## Answers to Document Questions
 
