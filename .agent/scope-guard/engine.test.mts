@@ -28,6 +28,7 @@ const POLICY: Policy = {
     implement: { read: "any", write: "any" },
     validate: { read: ["docs/"], write: [] },
   },
+  readOnly: ["docs/research/external/"],
 };
 const POLICY_TEXT = JSON.stringify(POLICY);
 const WORKTREE_ROOT = ".agent/worktrees";
@@ -137,6 +138,39 @@ test("parsePolicy returns a well-formed policy", () => {
   // Assert
   assert.deepEqual(result, POLICY);
 }); // parsePolicy returns a well-formed policy
+
+/**
+ * Contract: a policy without readOnly is returned with an empty readOnly list.
+ * Arrange: a policy text holding roles only.
+ * Act:     parsePolicy on it.
+ * Assert:  readOnly is [].
+ */
+test("parsePolicy defaults readOnly to an empty list", () => {
+  // Arrange
+  const text = JSON.stringify({ roles: POLICY.roles });
+  // Act
+  const result = parsePolicy(text);
+  // Assert
+  assert.deepEqual(result, { roles: POLICY.roles, readOnly: [] });
+}); // parsePolicy defaults readOnly to an empty list
+
+/**
+ * Contract: a readOnly that is not an array of strings makes the policy unreadable.
+ * Arrange: policies whose readOnly is a string, and an array holding a number.
+ * Act:     parsePolicy on each.
+ * Assert:  each is null.
+ */
+test("parsePolicy returns null when readOnly is malformed", () => {
+  // Arrange
+  const texts = [
+    JSON.stringify({ roles: POLICY.roles, readOnly: "docs/" }),
+    JSON.stringify({ roles: POLICY.roles, readOnly: ["docs/", 3] }),
+  ];
+  // Act
+  const results = texts.map((text) => parsePolicy(text));
+  // Assert
+  assert.deepEqual(results, [null, null]);
+}); // parsePolicy returns null when readOnly is malformed
 
 // --- normalize -----------------------------------------------------------------
 
@@ -384,6 +418,28 @@ test("admits ignores entries that are empty after normalization", () => {
   assert.equal(result, false);
 }); // admits ignores entries that are empty after normalization
 
+/**
+ * Contract: a * segment of an entry matches exactly one non-empty path segment.
+ * Arrange: the entry docs/research/ + star + /scratch/; paths in two groups, the bare research folder, a path skipping the group, and a group's other folder.
+ * Act:     admits on each path.
+ * Assert:  only the paths beneath a group's scratch folder are admitted.
+ */
+test("admits matches a * segment against any one segment", () => {
+  // Arrange
+  const list = ["docs/research/*/scratch/"];
+  const paths = [
+    "docs/research/blockchain/scratch/area/q/record.md",
+    "docs/research/other/scratch",
+    "docs/research",
+    "docs/research/scratch/area/q/record.md",
+    "docs/research/blockchain/papers/a.md",
+  ];
+  // Act
+  const results = paths.map((relative) => admits(list, relative, "linux"));
+  // Assert
+  assert.deepEqual(results, [true, true, false, false, false]);
+}); // admits matches a * segment against any one segment
+
 // --- decide --------------------------------------------------------------------
 
 const READ_DOCS: Call = { kind: "read", label: "Read", target: inProject("docs", "a.md") };
@@ -536,6 +592,25 @@ test("decide denies a restricted read of the project root", () => {
   // Assert
   assert.deepEqual(result, { allowed: false, reason: "the refine role may not read the project root" });
 }); // decide denies a restricted read of the project root
+
+/**
+ * Contract: a write beneath a readOnly entry is denied for every governed role, while reads there follow the role's list.
+ * Arrange: the implement role, which may write anywhere; a file beneath the readOnly entry.
+ * Act:     decide a write and a read of that file.
+ * Assert:  the write is denied as read-only; the read is allowed.
+ */
+test("decide denies a write beneath a readOnly entry to every role", () => {
+  // Arrange
+  const target = inProject("docs", "research", "external", "spec.md");
+  const write: Call = { kind: "write", label: "Write", target };
+  const read: Call = { kind: "read", label: "Read", target };
+  // Act
+  const written = decide(POLICY, "implement", PROJECT, write, "linux", null);
+  const readResult = decide(POLICY, "implement", PROJECT, read, "linux", null);
+  // Assert
+  assert.deepEqual(written, { allowed: false, reason: "docs/research/external/spec.md is read-only for every role" });
+  assert.deepEqual(readResult, { allowed: true, reason: "" });
+}); // decide denies a write beneath a readOnly entry to every role
 
 // --- roleOf --------------------------------------------------------------------
 

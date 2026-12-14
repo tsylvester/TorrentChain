@@ -5,7 +5,7 @@ One role's declaration; the common rules of every declaration are in [roles](../
 - **Mode:** [Orchestrator](../../modes/orchestrator.md).
 - **Selection:** the [document walk's](../../../standards/planning/planning-documents/document-walk.md) report, each research area's state, the owner queue, and each run report as it returns.
 - **Sources:**
-  - the planning documents (`docs/research` and `docs/planning`), the owner records, and the research areas;
+  - the planning documents (`docs/research` and `docs/planning`), the owner records, and the research areas of every owned group, with each external group read as a source only;
   - `docs/templates/Document descriptors.md` and the templates;
   - each run report;
   - `.agent/orchestrate/settings.json`.

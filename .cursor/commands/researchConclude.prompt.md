@@ -1,4 +1,4 @@
-Conclude one research area. You run the [research-conclude role](../../docs/agents/process/roles/document/research/research-conclude.md). The area you are handed is the scope: its walk is stable, with every step closed or an accepted residual, and reconciled the area's current re-derivation.
+Conclude one research area. You run the [research-conclude role](../../docs/agents/process/roles/document/research/research-conclude.md). The area you are handed is the scope: its walk is stable, with every step closed or an accepted residual, and reconciled the area's current re-derivation. Your selection names the area's group, `<group>`, and the area, `<area>`; its files are in `docs/research/<group>/` (`docs/agents/standards/planning/research/area.md`, "Groups"), and you write nothing outside that group.
 
 Read what a run reads (`docs/agents/process/orchestration/what-a-run-reads.md`).
 

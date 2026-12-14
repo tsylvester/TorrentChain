@@ -17,7 +17,8 @@ The branch contract of [`engine.mts`](./engine.mts), the engine both adapters im
 - **Text is not JSON.** Outcome: `null`.
 - **The value is not an object, or has no own `roles`, or `roles` is not a plain object.** Outcome: `null`.
 - **A role is not a plain object, or its `read` or `write` is neither `"any"` nor an array of strings.** Outcome: `null`.
-- **Every role is well formed.** Outcome: the policy, holding each role's `read` and `write` as given.
+- **The value has an own `readOnly` that is not an array of strings.** Outcome: `null`.
+- **Every role is well formed.** Outcome: the policy, holding each role's `read` and `write` as given, and `readOnly` as given, or `[]` when the value has no own `readOnly`.
 
 ## `parseWorktreeRoot(text)`
 
@@ -38,7 +39,7 @@ A directory whose name begins with `..`, such as `..cache`, lies inside the proj
 
 - **`list` is `"any"`.** Outcome: `true`.
 - **`relative` is `""`, the project root, and `list` is not `"any"`.** Outcome: `false`.
-- **An entry of `list`, with `\` made `/`, one trailing `/` removed, and lower-cased on `win32`, is non-empty and equals `relative` or is a prefix of `relative` followed by `/`.** Outcome: `true`.
+- **An entry of `list`, with `\` made `/`, one trailing `/` removed, and lower-cased on `win32`, is non-empty and, compared segment by segment, matches the first segments of `relative` (`relative` equals it or lies beneath it), where a `*` segment of the entry matches any one non-empty segment.** Outcome: `true`.
 - **No entry matches.** Outcome: `false`. An entry that is empty after normalization matches nothing.
 
 ## `decide(policy, role, projectDir, call, platform, worktreeRoot)`
@@ -50,6 +51,7 @@ Branches are taken in this order; the first whose condition holds decides.
 - **`call.kind` is `other`.** Outcome: allow.
 - **`call.kind` is `write` and `call.target` is `null`.** Outcome: deny, "`label` named no path".
 - **`normalize` of `call.target`, or of `.` when it is `null`, is `null`.** Dependency call: `normalize`. Outcome: deny, "`target` is outside the project".
+- **`call.kind` is `write` and `admits` holds for `policy.readOnly`.** Dependency call: `admits`. Outcome: deny, "`path` is read-only for every role".
 - **`admits` holds for the role's list of `call.kind`.** Dependency call: `admits`. Outcome: allow.
 - **Otherwise.** Outcome: deny, "the `role` role may not `kind` `path`", with the project root named "the project root".
 

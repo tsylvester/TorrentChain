@@ -1,6 +1,6 @@
 # Blockchain Requirements
 
-*Draft for owner confirmation, row by row. Nothing here is recorded as the owner's statement until confirmed.*
+Confirmed by the owner, 2026-12-14: "PoL is the native token, so it moves. Otherwise, accepted."
 
 ## Gated Document
 
@@ -41,16 +41,16 @@ Concept C06: "TorrentChain is an embodiment of Chain_PQ in blockchain.md. Chain_
 | --- | --- | --- | --- |
 | N-base-migration | Classical Stage 1 on `Base` and the `B_freeze` migration to `Chain_PQ` | Out of scope: ChainTorrent's | Owner, 2026-12-14: "This repo assumes it is going to try to build the Chain_PQ to enable ChainTorrent's 2nd stage. So that migration is in ChainTorrent, not TorrentChain." |
 | N-native-token | Era-2 native token | Separate planning line | Concept P05 |
+| N-era2-pol | Era-2 PoL "Envelope" launch set and governance pinning (`BQ18`, `BS43`) | Moves to the native-token planning line; Era 1 keeps only the `ValidatorUpdate` swap seam in R-gate2-consensus | Owner, 2026-12-14: "PoL is the native token, so it moves." |
 | N-private-transactions | Private transactions and blocks | Seam; researched in `private-transactions` | Concept R02 |
 
 ## Open Interpretations
 | ID | Interpretation | What is undecided | Question that settles it |
 | --- | --- | --- | --- |
-| I-era2-pol | Phase D `BQ18` (`BS43`): Era-2 PoL "Envelope" launch set and governance pinning | Whether it is in this area, given the native token is a separate planning line | Does `BQ18`/`BS43` stay a requirement here, or move to the native-token line? |
 
 # References
 
-- [concept.md](../planning/concept.md)
+- [concept.md](../../planning/concept.md)
 - [blockchain-research-notebook.md](blockchain-research-notebook.md), `Log 12`, `Log 21`
-- [cryptography-research-notebook.md](cryptography-research-notebook.md), `LC01`–`LC09`
-- [cryptography-critical-path.md](cryptography-critical-path.md)
+- [cryptography-research-notebook.md](../cryptography/cryptography-research-notebook.md), `LC01`–`LC09`
+- [cryptography-critical-path.md](../cryptography/cryptography-critical-path.md)

@@ -49,10 +49,17 @@
 
 {{#section:research_areas}}
 ## Research Areas
-| Area | Outcome without a known method | Gated document |
-| --- | --- | --- |
+| Group | Area | Outcome without a known method | Gated document |
+| --- | --- | --- | --- |
 {research_areas}
 {{/section:research_areas}}
+
+{{#section:external_research_groups}}
+## External Research Groups
+| Group | Owner | Owner's statement |
+| --- | --- | --- |
+{external_research_groups}
+{{/section:external_research_groups}}
 
 {{#section:answers}}
 ## Answers to Document Questions

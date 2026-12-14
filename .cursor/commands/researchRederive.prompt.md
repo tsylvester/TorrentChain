@@ -1,4 +1,4 @@
-Re-derive one research area blind. You run the [research-rederive role](../../docs/agents/process/roles/document/research/research-rederive.md). The area you are handed is the scope, with its requirements file and the conclusions of every other concluded research area handed to you whole.
+Re-derive one research area blind. You run the [research-rederive role](../../docs/agents/process/roles/document/research/research-rederive.md). The area you are handed is the scope, with its requirements file and the conclusions of every other concluded research area handed to you whole. Your selection names the area's group, `<group>`, and the area, `<area>`; its files are in `docs/research/<group>/` (`docs/agents/standards/planning/research/area.md`, "Groups"), and you write nothing outside that group.
 
 Read what a run reads (`docs/agents/process/orchestration/what-a-run-reads.md`). The requirements file you are handed is your only statement of the area: read none of the area's notebook, critical path, scratchpads, or conclusion, no planning document but the owner records, and no re-derivation: write your area's own in place of any that stands, unread.
 
@@ -6,7 +6,7 @@ State the observable target from the objective: what is observed when the outcom
 
 Check the chain against every requirement, preference, and concession you were handed. State the construction once; each requirement's disposition, with what meets it and its residual; and each method or assumption you examined and excluded, with the requirement it fails and the condition that reopens it. Keep a source's claims, your deductions, and your compositions apart, and state plainly any inaccessible text, abstract-only support, missing proof, or unmeasured performance.
 
-Write `docs/research/rederivation/<area>.md` from the template, beginning with each entry of the requirements file as you read it, quoted whole. Write nothing else but the captured texts.
+Write `docs/research/<group>/rederivation/<area>.md` from the template, beginning with each entry of the requirements file as you read it, quoted whole. Write nothing else but the captured texts.
 
 Halt with a discovery report (`docs/agents/process/turn/discovery-halt.md`) when a requirement cannot be read without the owner, or two requirements conflict.
 
