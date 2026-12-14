@@ -15,11 +15,13 @@ Concept outcome O05, the part without a known method: a public registry that acc
 | R02 | Private ledger entries are readable only by parties with the access entitlement to view them. | Access to a private entry is resolved by an entitlement. | Concept UC07. |
 | R03 | Post-quantum security. | The construction meets concept outcome O01. | Concept O01. |
 | R04 | Chain, network and UI stay distinct. | The construction places each mechanism in one layer. | Concept C01. |
+| R05 | Private blocks never block consensus on chain state. | Any combination of private-block readings (private entries in a public block, group-encrypted mesh block, anchored private sub-ledger) is acceptable if consensus on chain state can still be reached. | Owner, 2026-12-14: "In any combination that does not block a consensus on chain state being reached." |
 
 ## Preferences, Concessions and Non-Goals
 | ID | Topic | Disposition | Source |
 | --- | --- | --- | --- |
 | N01 | Building private transactions in the first implementation | Not required; held as a seam | Owner statement under R01. |
+| P01 | Hidden-value transfers (hidden amounts or parties) | Preference, not a requirement; may be left out if the objective cannot otherwise be reached | Owner, 2026-12-14: "Preferentially, yes. As an obligation or requirement, no. We can add this as a desired condition that can be left out if we are otherwise unable to reach the objective." |
 
 ## Open Interpretations
 | ID | Interpretation | What is undecided | Question that settles it |

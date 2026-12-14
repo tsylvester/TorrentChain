@@ -108,6 +108,8 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 | --- | --- | --- | --- |
 | P01 | ChainTorrent's MVP Scope and MVP Application Requirements | Out of this project's sources | "I ... left out MVP Scope and MVP App Reqs because those describe the twin project, ChainTorrent, which is the content protocol, whereas this project describes TorrentChain, which is the PQ chain (mesh, actually) that ChainTorrent uses." |
 | P02 | Observer and publisher | No distinction | "I don't really mean to distinguish between publisher and observer where an observer's publications are distinguished from a publishers, just to say that any observer can be a publisher if and when they choose. So there's no difference between an observer and a publisher, and there's no "full" or "not full" publisher." |
+| P03 | Further preferences, concessions and non-goals | None | Asked whether anything else is ruled out: "Nothing else." |
+| P04 | Hidden-value private transfers | Preferred, not required | "Preferentially, yes. As an obligation or requirement, no. We can add this as a desired condition that can be left out if we are otherwise unable to reach the objective." |
 
 ## Research Areas
 
@@ -123,5 +125,6 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 # References
 
 - [cryptography.md](../research/cryptography.md), pulled in by the owner as a source.
+- [cryptography-requirements.md](../research/cryptography-requirements.md), [cryptography-research-notebook.md](../research/cryptography-research-notebook.md), [cryptography-critical-path.md](../research/cryptography-critical-path.md) and [cryptography-pq-credential-kem-derivation.md](../research/cryptography-pq-credential-kem-derivation.md), added by the owner as sources for the known method of O01.
 - [blockchain.md](../research/blockchain.md) and [blockchain-research-notebook.md](../research/blockchain-research-notebook.md).
 - [private-transactions-requirements.md](../research/private-transactions-requirements.md).
