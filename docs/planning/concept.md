@@ -61,7 +61,18 @@ In the owner's words:
 
 ## Outcomes Sought
 
-*Pending interview.*
+Confirmed by the owner ("Yes that is accurate."):
+
+- **O01.** Every ledger, consensus, identity and encryption mechanism is post-quantum secure.
+- **O02.** Blocks natively carry HashCard links to off-chain content swarms.
+- **O03.** Blocks natively carry backlinks to node object refs, enabling likes, reacts, comments and links.
+- **O04.** Any token can be transacted, and the forex translator converts between tokens and currencies on-chain, with no off-chain exchange.
+- **O05.** A public registry accepts arbitrary transaction types, including encrypted private transactions and blocks.
+- **O06.** Users build and accumulate their own nodes and content independent of any platform, so access can't be censored, revoked or overlaid with ads.
+- **O07.** Purchased content access is portable: an entitlement works through any UI/UX view.
+- **O08.** UI/UX views of the mesh are effectively identical to standard social media sites.
+
+Method: the owner states "you are encouraged to review the blockchain and crypto notebooks, you'll find that the relevant technical questions are well researched." Per-outcome methods: *pending interview.*
 
 ## Requirements
 
