@@ -88,6 +88,9 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 
 | ID | Requirement | Owner's statement |
 | --- | --- | --- |
+| R01 | The requirements of `cryptography.md` and `blockchain.md` | "None beyond specs." |
+| R02 | Private transactions and blocks can be introduced later without disruption | "we make no planning or implementation decisions that preclude it." |
+| R03 | Forex can be built later with minimal disruption | "Forex is a seam we need to maintain so that it can be built later with minimal disruption." |
 
 ## Constraints
 
@@ -95,7 +98,8 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 - **C02 (ledger and mesh).** The owner, on `blockchain.md`: "the document describes the scarcity & anchor ledger as a BFT and holds the mesh features for swarm, gossip, and local indexer."
 - **C03 (forex seam).** "Forex is a seam we need to maintain so that it can be built later with minimal disruption."
 
-Further constraints: *pending interview.*
+- **C04 (language).** "We'll be using Rust."
+- **C05 (no further constraints).** Requirements and constraints: "None beyond specs."
 
 ## Preferences, Concessions and Non-Goals
 
@@ -108,7 +112,7 @@ Further constraints: *pending interview.*
 
 | Area | Outcome without a known method | Gated document |
 | --- | --- | --- |
-| `private-transactions` | O05: encrypted private transactions and blocks; first evaluate "whether this is a blocker to the planning line, or a seam that we maintain for future implementation" | *pending owner answer* |
+| `private-transactions` | O05: encrypted private transactions and blocks; first evaluate "whether this is a blocker to the planning line, or a seam that we maintain for future implementation" | `technical_approach` (owner: "When I say it's a seam, I just mean we leave that space open for introduction of private transactions and blocks later, so we make no planning or implementation decisions that preclude it. We should probably add it to the research open questions, the sooner we look into it the sooner we have an answer.") |
 
 ## Answers to Document Questions
 
@@ -118,3 +122,5 @@ Further constraints: *pending interview.*
 # References
 
 - [cryptography.md](../research/cryptography.md), pulled in by the owner as a source.
+- [blockchain.md](../research/blockchain.md) and [blockchain-research-notebook.md](../research/blockchain-research-notebook.md).
+- [private-transactions-requirements.md](../research/private-transactions-requirements.md).
