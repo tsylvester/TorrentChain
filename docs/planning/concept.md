@@ -91,7 +91,7 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 | R01 | The requirements of `cryptography.md` and `blockchain.md` | "None beyond specs." |
 | R02 | Private transactions and blocks can be introduced later without disruption | "we make no planning or implementation decisions that preclude it." |
 | R03 | Forex can be built later with minimal disruption | "Forex is a seam we need to maintain so that it can be built later with minimal disruption." |
-| R04 | Transaction forms at launch, which implies a token | "We'll need transaction forms at launch, which implies a token. At the moment it seems our options are: 1) Explicit support for an off-chain token source, 2) a forex primitive, even if not fully built, to access at least one token kind, 3) the chain token delivered alongside the chain, or 4) a fiat on ramp (which still implies the chain token as a necessity to complete a transaction event)." Choice among the four: *pending owner decision.* |
+| R04 | Transaction forms at launch, which implies a token | "We'll need transaction forms at launch, which implies a token. At the moment it seems our options are: 1) Explicit support for an off-chain token source, 2) a forex primitive, even if not fully built, to access at least one token kind, 3) the chain token delivered alongside the chain, or 4) a fiat on ramp (which still implies the chain token as a necessity to complete a transaction event)." Owner's choice (2026-12-14): option 1, "Off-chain token source (spec Era 1)": launch with no native token; payments settle in publisher-named external assets as `blockchain.md` Era 1 specifies, with forex kept as a seam. |
 
 ## Constraints
 
