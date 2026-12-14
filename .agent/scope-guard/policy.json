@@ -1,5 +1,6 @@
 {
-  "description": "Per-role file scope for orchestrated runs (docs/agents/process/orchestration.md; roles: docs/agents/process/roles.md). Engine and environment contract: .agent/scope-guard/README.md. The orchestrator runs as the root session, which carries no role, so no entry here governs it. Each role names the repo-relative path prefixes a run may read and write. 'any' admits every path inside the project, while the orchestrator's diff gate verifies that each run touched only its role's product for its selected milestone, package, or folder. An entry ending in '/' admits everything beneath it; any other entry admits that path and everything beneath it.",
+  "description": "Per-role file scope for orchestrated runs (docs/agents/process/orchestration.md; roles: docs/agents/process/roles.md). Engine and environment contract: .agent/scope-guard/README.md. The orchestrator runs as the root session, which carries no role, so no entry here governs it. Each role names the repo-relative path prefixes a run may read and write. 'any' admits every path inside the project, while the orchestrator's diff gate verifies that each run touched only its role's product for its selected milestone, package, or folder. An entry ending in '/' admits everything beneath it; any other entry admits that path and everything beneath it. A '*' segment of an entry matches any one path segment, such as a research group. 'readOnly' lists paths no governed role may write, whatever its write list: research groups another project owns (docs/agents/standards/planning/research/area.md, Groups).",
+  "readOnly": ["docs/research/cryptography/"],
   "roles": {
     "refine": {
       "read": "any",
@@ -63,7 +64,7 @@
     },
     "research-question": {
       "read": ["docs/", ".cursor/commands/", "CLAUDE.md", "AGENTS.md"],
-      "write": ["docs/research/scratch/", "docs/research/papers/"]
+      "write": ["docs/research/*/scratch/", "docs/research/*/papers/"]
     },
     "research-integrate": {
       "read": ["docs/", ".cursor/commands/", "CLAUDE.md", "AGENTS.md"],
@@ -74,8 +75,8 @@
       "write": ["docs/research/"]
     },
     "research-rederive": {
-      "read": ["docs/agents/", "docs/templates/research/", "docs/planning/concept.md", "docs/planning/features/", "docs/research/papers/", "docs/research/rederivation/", ".cursor/commands/", "CLAUDE.md", "AGENTS.md"],
-      "write": ["docs/research/rederivation/", "docs/research/papers/"]
+      "read": ["docs/agents/", "docs/templates/research/", "docs/planning/concept.md", "docs/planning/features/", "docs/research/*/papers/", "docs/research/*/rederivation/", ".cursor/commands/", "CLAUDE.md", "AGENTS.md"],
+      "write": ["docs/research/*/rederivation/", "docs/research/*/papers/"]
     },
     "research-conclude": {
       "read": ["docs/", ".cursor/commands/", "CLAUDE.md", "AGENTS.md"],

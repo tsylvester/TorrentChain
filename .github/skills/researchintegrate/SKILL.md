@@ -3,7 +3,7 @@ name: researchintegrate
 description: researchIntegrate
 disable-model-invocation: true
 ---
-Integrate one answered research question into its area's notebook. You run the [research-integrate role](../../../docs/agents/process/roles/document/research/research-integrate.md). The scratchpad you are handed is the scope.
+Integrate one answered research question into its area's notebook. You run the [research-integrate role](../../../docs/agents/process/roles/document/research/research-integrate.md). The scratchpad you are handed is the scope. Your selection names the area's group, `<group>`, and the area, `<area>`; its files are in `docs/research/<group>/` (`docs/agents/standards/planning/research/area.md`, "Groups"), and you write nothing outside that group.
 
 Read what a run reads (`docs/agents/process/orchestration/what-a-run-reads.md`).
 

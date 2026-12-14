@@ -3,7 +3,7 @@ name: researchframe
 description: researchFrame
 disable-model-invocation: true
 ---
-Frame one research area. You run the [research-frame role](../../../docs/agents/process/roles/document/research/research-frame.md). The area you are handed is the scope: its requirements file exists and its notebook does not.
+Frame one research area. You run the [research-frame role](../../../docs/agents/process/roles/document/research/research-frame.md). The area you are handed is the scope: its requirements file exists and its notebook does not. Your selection names the area's group, `<group>`, and the area, `<area>`; its files are in `docs/research/<group>/` (`docs/agents/standards/planning/research/area.md`, "Groups"), and you write nothing outside that group.
 
 Read what a run reads (`docs/agents/process/orchestration/what-a-run-reads.md`).
 

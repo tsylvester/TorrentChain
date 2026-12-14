@@ -2,7 +2,7 @@
 
 How a research area is laid out, worked, walked, and concluded: an outcome the owner names without a method, investigated until a walked chain of bridges reaches it from the existing position.
 
-Applies to every research area in `docs/research` and to every role that reads or writes one. This is a Standards topic — it governs the content of research documents.
+Applies to every research area in a group under `docs/research/<group>/` and to every role that reads or writes one; an external group is read only ([area](research/area.md#groups)). This is a Standards topic — it governs the content of research documents.
 
 ## Members
 

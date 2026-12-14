@@ -50,7 +50,7 @@ Concept C06: "TorrentChain is an embodiment of Chain_PQ in blockchain.md. Chain_
 
 # References
 
-- [concept.md](../planning/concept.md)
+- [concept.md](../../planning/concept.md)
 - [blockchain-research-notebook.md](blockchain-research-notebook.md), `Log 12`, `Log 21`
-- [cryptography-research-notebook.md](cryptography-research-notebook.md), `LC01`–`LC09`
-- [cryptography-critical-path.md](cryptography-critical-path.md)
+- [cryptography-research-notebook.md](../cryptography/cryptography-research-notebook.md), `LC01`–`LC09`
+- [cryptography-critical-path.md](../cryptography/cryptography-critical-path.md)

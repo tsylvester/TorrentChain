@@ -16,6 +16,7 @@ export interface RolePolicy {
 
 export interface Policy {
   roles: Record<string, RolePolicy>;
+  readOnly: string[];
 }
 
 export interface Decision {
@@ -77,7 +78,10 @@ export function parsePolicy(text: string): Policy | null {
     if (!isPlainObject(entry) || !isPathList(entry.read) || !isPathList(entry.write)) return null;
     result[name] = { read: entry.read, write: entry.write };
   }
-  return { roles: result };
+  if (!Object.hasOwn(data, "readOnly")) return { roles: result, readOnly: [] };
+  const readOnly = data.readOnly;
+  if (!isStringArray(readOnly)) return null;
+  return { roles: result, readOnly };
 }
 
 // The worktree root .agent/orchestrate/settings.json names, beneath which each unit's worktree lies.
@@ -119,6 +123,16 @@ export function normalize(
   return platform === "win32" ? result.toLowerCase() : result;
 }
 
+// True when `relative` equals `base` or lies beneath it, where a `*` segment of `base` matches any one non-empty segment.
+function matchesEntry(base: string, relative: string): boolean {
+  const entrySegments = base.split("/");
+  const pathSegments = relative.split("/");
+  if (pathSegments.length < entrySegments.length) return false;
+  return entrySegments.every((segment, index) =>
+    segment === "*" ? pathSegments[index] !== "" : segment === pathSegments[index],
+  );
+}
+
 export function admits(list: PathList, relative: string, platform: string): boolean {
   if (list === "any") return true;
   if (relative === "") return false;
@@ -126,7 +140,7 @@ export function admits(list: PathList, relative: string, platform: string): bool
     const slashed = raw.split("\\").join("/");
     const cased = platform === "win32" ? slashed.toLowerCase() : slashed;
     const base = cased.endsWith("/") ? cased.slice(0, -1) : cased;
-    return base.length > 0 && (relative === base || relative.startsWith(base + "/"));
+    return base.length > 0 && matchesEntry(base, relative);
   });
 }
 
@@ -144,6 +158,9 @@ export function decide(
   if (call.kind === "write" && call.target === null) return { allowed: false, reason: `${call.label} named no path` };
   const relative = normalize(projectDir, call.target ?? ".", platform, worktreeRoot);
   if (relative === null) return { allowed: false, reason: `${call.target} is outside the project` };
+  if (call.kind === "write" && admits(policy.readOnly, relative, platform)) {
+    return { allowed: false, reason: `${relative} is read-only for every role` };
+  }
   const rolePolicy = policy.roles[role];
   const list = call.kind === "write" ? rolePolicy.write : rolePolicy.read;
   if (admits(list, relative, platform)) return ALLOW;

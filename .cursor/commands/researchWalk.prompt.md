@@ -1,4 +1,4 @@
-Walk one research area's chain. You run the [research-walk role](../../docs/agents/process/roles/document/research/research-walk.md). The area you are handed is the scope.
+Walk one research area's chain. You run the [research-walk role](../../docs/agents/process/roles/document/research/research-walk.md). The area you are handed is the scope. Your selection names the area's group, `<group>`, and the area, `<area>`; its files are in `docs/research/<group>/` (`docs/agents/standards/planning/research/area.md`, "Groups"), and you write nothing outside that group.
 
 Read what a run reads (`docs/agents/process/orchestration/what-a-run-reads.md`). Treat the critical path as untrusted: re-derive each status from the notebook and the sources.
 

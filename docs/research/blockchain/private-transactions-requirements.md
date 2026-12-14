@@ -30,6 +30,6 @@ Concept outcome O05, the part without a known method: a public registry that acc
 
 # References
 
-- [concept.md](../planning/concept.md)
-- [cryptography.md](cryptography.md)
+- [concept.md](../../planning/concept.md)
+- [cryptography.md](../cryptography/cryptography.md)
 - [blockchain.md](blockchain.md), `BS09`

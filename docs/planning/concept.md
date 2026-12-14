@@ -116,9 +116,16 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 
 ## Research Areas
 
-| Area | Outcome without a known method | Gated document |
+| Group | Area | Outcome without a known method | Gated document |
+| --- | --- | --- | --- |
+| `blockchain` | `private-transactions` | O05: encrypted private transactions and blocks; first evaluate "whether this is a blocker to the planning line, or a seam that we maintain for future implementation" | `technical_approach` (owner: "When I say it's a seam, I just mean we leave that space open for introduction of private transactions and blocks later, so we make no planning or implementation decisions that preclude it. We should probably add it to the research open questions, the sooner we look into it the sooner we have an answer.") |
+| `blockchain` | `blockchain` | The implementation path for `Chain_PQ` as TorrentChain, keeping `blockchain.md` current with its notebook (C06) | `technical_approach` (owner: "Yes, presumably."; requirements confirmed: "Otherwise, accepted.") |
+
+## External Research Groups
+
+| Group | Owner | Owner's statement |
 | --- | --- | --- |
-| `private-transactions` | O05: encrypted private transactions and blocks; first evaluate "whether this is a blocker to the planning line, or a seam that we maintain for future implementation" | `technical_approach` (owner: "When I say it's a seam, I just mean we leave that space open for introduction of private transactions and blocks later, so we make no planning or implementation decisions that preclude it. We should probably add it to the research open questions, the sooner we look into it the sooner we have an answer.") |
+| `cryptography` | ChainTorrent | "don't mess with cryptography.md, that's not our file, that's ChainTorrent's file." |
 
 ## Answers to Document Questions
 
@@ -135,7 +142,7 @@ Method: the owner states "you are encouraged to review the blockchain and crypto
 
 # References
 
-- [cryptography.md](../research/cryptography.md), pulled in by the owner as a source.
-- [cryptography-requirements.md](../research/cryptography-requirements.md), [cryptography-research-notebook.md](../research/cryptography-research-notebook.md), [cryptography-critical-path.md](../research/cryptography-critical-path.md) and [cryptography-pq-credential-kem-derivation.md](../research/cryptography-pq-credential-kem-derivation.md), added by the owner as sources for the known method of O01.
-- [blockchain.md](../research/blockchain.md) and [blockchain-research-notebook.md](../research/blockchain-research-notebook.md).
-- [private-transactions-requirements.md](../research/private-transactions-requirements.md).
+- [cryptography.md](../research/cryptography/cryptography.md), pulled in by the owner as a source.
+- [cryptography-requirements.md](../research/cryptography/cryptography-requirements.md), [cryptography-research-notebook.md](../research/cryptography/cryptography-research-notebook.md), [cryptography-critical-path.md](../research/cryptography/cryptography-critical-path.md) and [cryptography-pq-credential-kem-derivation.md](../research/cryptography/cryptography-pq-credential-kem-derivation.md), added by the owner as sources for the known method of O01.
+- [blockchain.md](../research/blockchain/blockchain.md) and [blockchain-research-notebook.md](../research/blockchain/blockchain-research-notebook.md).
+- [private-transactions-requirements.md](../research/blockchain/private-transactions-requirements.md).

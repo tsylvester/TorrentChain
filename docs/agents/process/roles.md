@@ -14,7 +14,7 @@ Implementation and test files on disk are a source **only** for [implement](role
 
 A route to the owner queue holds a report for the owner; the [orchestrate](roles/orchestrators/orchestrate.md) or [orchestrate-planning](roles/orchestrators/orchestrate-planning.md) role continues every run that does not depend on it.
 
-The planning documents are the documents of `docs/research` and `docs/planning`.
+The planning documents are the documents of `docs/research` and `docs/planning`. Research documents live in groups, `docs/research/<group>/`; a run on a research area is handed its `<group>` and `<area>`, and no role writes in an external group ([area](../standards/planning/research/area.md#groups)).
 
 ## Role files
 
