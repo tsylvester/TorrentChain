@@ -18,3 +18,12 @@ An area is named by a kebab-case `<area>` and holds these files, each written fr
 | `docs/research/papers/` | none | captured primary-source texts, shared by every area |
 
 The requirements file changes only by the owner's statement, through [interview](../../../process/roles/document/interview.md). The critical path states current belief; the notebook states how each belief is supported. Where they disagree, the critical path is authoritative for belief and the notebook for its support.
+
+## The conclusion stays aligned
+
+The conclusion is the area's specification: the construction its gated document and every later document adopt. Keeping it aligned with the notebook and critical path that back it is an obligation of the area, not a later clean-up.
+
+- A conclusion is **current** when its construction is the construction the critical path states, its requirement dispositions match the requirements file entry for entry, and no settled, excluded, candidate, or evidence entry in the notebook, and no step status in the critical path, contradicts or is absent from what it states.
+- A conclusion that is not current is **stale**. Any change to the notebook or critical path after the conclusion is written makes it stale until a [research-walk](../../../process/roles/document/research/research-walk.md) shows the change alters nothing the conclusion states, or a [research-conclude](../../../process/roles/document/research/research-conclude.md) run rewrites it.
+- An area is **concluded** only while its conclusion exists and is current. A stale conclusion gates its document as if the area were open: the area returns to the walk, is concluded again from a stable, reconciled walk, and the rewritten conclusion is an upstream change.
+- A specification that holds an area's adopted construction outside the conclusion file is held to the same rule against the notebook and critical path that back it.

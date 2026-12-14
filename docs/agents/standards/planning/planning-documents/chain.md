@@ -7,7 +7,7 @@ The chain is the order of the descriptors in `docs/templates/Document descriptor
 - `actionable_checklist`, `advisor_recommendations`, and `updated_master_plan` are human-facing outputs outside the chain.
 - The comparison vector, the pairwise syntheses, and the document syntheses run **only** in multi-author mode ([authors](authors.md)): when two or more authors are configured, the comparison vector and pairwise syntheses follow the review-stage documents and the document syntheses precede `product_requirements`; in single-author mode they are omitted.
 - `dependency_map` is authored at its descriptor position as the presumptive shape, and authored again after `milestone_schema` as the map [refine](../../../process/roles/planning/refine.md) expands. In single-author mode, once `milestone_schema` and the regenerated `dependency-map.md` (with its subgroup files) exist on disk, `dependency-map.md` holds its regenerated post-`milestone_schema` position and is not overwritten at the presumptive review position.
-- `business_case` (`business-case.md`), `business_case_critique` (`business-case-critique.md`), and `business-case-revised.md` (where present) are authored once and **preserved as-is** during all later revision passes.
+- `business_case` (`business-case.md`), `business_case_critique` (`business-case-critique.md`), and `business-case-revised.md` (where present) are authored once, corrected until their validate-document run reports them clean, and then **preserved as-is** during all later revision passes ([frozen](document-walk.md)).
 
 Each chain document has one template, under `docs/templates/`, and one output:
 
